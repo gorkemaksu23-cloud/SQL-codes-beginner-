@@ -1,0 +1,29 @@
+-- How many female customers do we have from the state of Oregon (OR)?
+select count(firstname) 
+from customers
+where gender = 'F' and state = 'OR';
+-- We have used CUSTOMERS table for the query. 
+--Answer:106
+
+-- Who over the age of 44 has an income of 100 000 or more? (excluding 44)
+select age, income 
+from customers
+where age > 44 and income >= 100000; 
+-- We did not include 44 so there is no equalty sign beside it. 
+/*Answer: There are 2497 customers 
+who are older than 44 and their incomes 
+greater than or equal to 100000.
+*/
+
+-- Who between the ages of 30 and 50 has an income less than 50 000?
+-- (include 30 and 50 in the results)
+select age, income 
+from customers 
+where (age >=30 and age <=50) and income <50000;
+--Answer:2362
+
+-- What is the average income between the ages of 20 and 50? (Excluding 20 and 50)
+select avg(income) 
+from customers 
+where (age >20 and age <50);
+--Answer:59409.926240780098
